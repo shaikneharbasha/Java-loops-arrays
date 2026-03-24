@@ -1,0 +1,1383 @@
+                         SECTION-1:
+
+mysql> create database UniversityDB;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use UniversityDB;
+Database changed
+
+mysql> create table Departments
+    -> (
+    -> dept_id int primary key,
+    -> dept_name varchar(50) not null unique,
+    -> Location varchar(50),
+    -> hod varchar(50)
+    -> );
+Query OK, 0 rows affected (0.08 sec)
+
+
+mysql> create table students
+    -> (
+    -> student_id int primary key auto_increment,
+    -> name varchar(50) not null,
+    -> email varchar(100) unique,
+    -> age int check(age>=16),
+    -> dept_id int,
+    -> foreign key (dept_id) references Departments(dept_id)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+
+mysql> create table courses
+    -> (
+    -> course_id int primary key,
+    -> coursename varchar(50) not null,
+    -> credits int default(3),
+    -> dept_id int,
+    -> foreign key (dept_id) references Departments(dept_id)
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> alter table students add column phone varchar(50);
+Query OK, 0 rows affected (0.12 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+
+mysql> alter table students add column grade char ;
+Query OK, 0 rows affected (0.10 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table students add column fee double check(fee>10000);
+Query OK, 0 rows affected (0.12 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table students modify column email varchar(150);
+Query OK, 0 rows affected (0.06 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table courses modify credits double not null;
+Query OK, 0 rows affected (0.12 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table Departments  drop column hod ;
+Query OK, 0 rows affected (0.09 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table students rename column name to student_name ;
+Query OK, 0 rows affected (0.07 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select*from students;
+Empty set (0.00 sec)
+
+mysql> explain students;
++--------------+--------------+------+-----+---------+----------------+
+| Field        | Type         | Null | Key | Default | Extra          |
++--------------+--------------+------+-----+---------+----------------+
+| student_id   | int          | NO   | PRI | NULL    | auto_increment |
+| student_name | varchar(50)  | NO   |     | NULL    |                |
+| email        | varchar(150) | YES  | UNI | NULL    |                |
+| age          | int          | YES  |     | NULL    |                |
+| dept_id      | int          | YES  | MUL | NULL    |                |
+| phone        | varchar(50)  | YES  |     | NULL    |                |
+| grade        | char(1)      | YES  |     | NULL    |                |
+| fee          | double       | YES  |     | NULL    |                |
++--------------+--------------+------+-----+---------+----------------+
+8 rows in set (0.01 sec)
+
+mysql> explain courses;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| course_id  | int         | NO   | PRI | NULL    |       |
+| coursename | varchar(50) | NO   |     | NULL    |       |
+| credits    | double      | NO   |     | NULL    |       |
+| dept_id    | int         | YES  | MUL | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> explain Departments;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| dept_id   | int         | NO   | PRI | NULL    |       |
+| dept_name | varchar(50) | NO   | UNI | NULL    |       |
+| Location  | varchar(50) | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+         
+              SECTION-B:
+                       
+
+mysql> insert into  Departments(dept_id,dept_name,Location)values
+    -> (101,'cse','hyd'),
+    -> (102,'cai','delhi'),
+    -> (103,'eee','hyd'),
+    -> (104,'ece','hyd'),
+    -> (105,'it','delhi'),
+    -> (106,'csd','hyd');
+Query OK, 6 rows affected (0.00 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+
+mysql> insert into  courses(course_id,coursename,credits,dept_id)values
+    -> (1,'cai',1.5,102),
+    -> (2,'cse',1.0,101),
+    -> (3,'csd',1.0,105),
+    -> (4,'it',3.0,105);
+Query OK, 4 rows affected (0.00 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+
+mysql> insert into  students(student_id,student_name,email,age,dept_id,phone,grade,fee)values
+    -> (1,'aaa','a@gamail.com',19,101,34565656,'A',15000);
+Query OK, 1 row affected (0.00 sec)
+
+
+mysql> insert into  students(student_name,email,age,dept_id,phone,grade,fee)values
+    -> ('bbb','b@gamail.com',20,102,356565656,'B',11000);
+Query OK, 1 row affected (0.00 sec)
+
+
+mysql> insert into  students(student_name,email,age,dept_id,phone,grade,fee)values
+    -> ('ccc','c@gamail.com',20,105,3986565656,'A',12000);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into  students(student_name,email,age,dept_id,phone,grade,fee)values
+    -> ('ddd','d@gamail.com',19,101,9886565656,'B',13000);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> update courses
+    -> set credits=1
+    -> where coursename='cse';
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 1  Changed: 0  Warnings: 0
+
+mysql> select*from students;
++------------+--------------+--------------+------+---------+------------+-------+-------+
+| student_id | student_name | email        | age  | dept_id | phone      | grade | fee   |
++------------+--------------+--------------+------+---------+------------+-------+-------+
+|          1 | aaa          | a@gamail.com |   19 |     101 | 34565656   | A     | 15000 |
+|          2 | bbb          | b@gamail.com |   20 |     102 | 356565656  | B     | 11000 |
+|          3 | ccc          | c@gamail.com |   20 |     105 | 3986565656 | A     | 12000 |
+|          4 | ddd          | d@gamail.com |   19 |     101 | 9886565656 | B     | 13000 |
++------------+--------------+--------------+------+---------+------------+-------+-------+
+4 rows in set (0.00 sec)
+
+mysql> select*from courses;
++-----------+------------+---------+---------+
+| course_id | coursename | credits | dept_id |
++-----------+------------+---------+---------+
+|         1 | cai        |     1.5 |     102 |
+|         2 | cse        |       1 |     101 |
+|         3 | csd        |       1 |     105 |
+|         4 | it         |       3 |     105 |
++-----------+------------+---------+---------+
+4 rows in set (0.00 sec)
+
+mysql> select*from Departmets;
+ERROR 1146 (42S02): Table 'universitydb.departmets' doesn't exist
+mysql> select*from Departments;
++---------+-----------+----------+
+| dept_id | dept_name | Location |
++---------+-----------+----------+
+|     101 | cse       | hyd      |
+|     102 | cai       | delhi    |
+|     103 | eee       | hyd      |
+|     104 | ece       | hyd      |
+|     105 | it        | delhi    |
+|     106 | csd       | hyd      |
++---------+-----------+----------+
+6 rows in set (0.00 sec)
+
+mysql> update students
+    -> set grade='B'
+    -> where student_id=3;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> set autocommit=0;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> delete from students
+    -> where grade='A';
+Query OK, 1 row affected (0.00 sec)
+
+mysql> rollback;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> select*from students;
++------------+--------------+--------------+------+---------+------------+-------+-------+
+| student_id | student_name | email        | age  | dept_id | phone      | grade | fee   |
++------------+--------------+--------------+------+---------+------------+-------+-------+
+|          1 | aaa          | a@gamail.com |   19 |     101 | 34565656   | A     | 15000 |
+|          2 | bbb          | b@gamail.com |   20 |     102 | 356565656  | B     | 11000 |
+|          3 | ccc          | c@gamail.com |   20 |     105 | 3986565656 | B     | 12000 |
+|          4 | ddd          | d@gamail.com |   19 |     101 | 9886565656 | B     | 13000 |
++------------+--------------+--------------+------+---------+------------+-------+-------+
+4 rows in set (0.00 sec)
+
+mysql> delete from Departments
+    -> where dept_name='ece';
+Query OK, 1 row affected (0.00 sec)
+
+mysql> rollback;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> select*from courses;
++-----------+------------+---------+---------+
+| course_id | coursename | credits | dept_id |
++-----------+------------+---------+---------+
+|         1 | cai        |     1.5 |     102 |
+|         2 | cse        |       1 |     101 |
+|         3 | csd        |       1 |     105 |
+|         4 | it         |       3 |     105 |
++-----------+------------+---------+---------+
+4 rows in set (0.00 sec)
+
+mysql> select *from courses;
++-----------+------------+---------+---------+
+| course_id | coursename | credits | dept_id |
++-----------+------------+---------+---------+
+|         1 | cai        |     1.5 |     102 |
+|         2 | cse        |       1 |     101 |
+|         3 | csd        |       1 |     105 |
+|         4 | it         |       3 |     105 |
++-----------+------------+---------+---------+
+4 rows in set (0.00 sec)
+
+mysql> insert into  courses(course_id,coursename,credits,dept_id)values
+    -> (5,'cse',1.6,101);
+Query OK, 1 row affected (0.00 sec)
+
+         section-C:
+
+
+mysql> start transaction;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> insert into  courses(course_id,coursename,credits,dept_id)values
+    -> (6,'cse',1.6,101);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> savepoint afterinsertionone;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> insert into  courses(course_id,coursename,credits,dept_id)values
+    -> (7,'ece',1.6,103);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> savepoint afterinsertiontwo;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> insert into  courses(course_id,coursename,credits,dept_id)values
+    -> (8,'cai',1.8,102);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> savepoint afterinsertionthree;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> update students
+    -> set fee=fee*1.10
+    ->   where fee>10000;
+Query OK, 4 rows affected (0.00 sec)
+Rows matched: 4  Changed: 4  Warnings: 0
+
+mysql> savepoint updateone;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> delete from students where dept_id=3;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> rollback to updateone;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> commit;
+Query OK, 0 rows affected (0.00 sec)
+      
+         section-D:
+
+mysql> select*from courses;
++-----------+------------+---------+---------+
+| course_id | coursename | credits | dept_id |
++-----------+------------+---------+---------+
+|         1 | cai        |     1.5 |     102 |
+|         2 | cse        |       1 |     101 |
+|         3 | csd        |       1 |     105 |
+|         4 | it         |       3 |     105 |
+|         5 | cse        |     1.6 |     101 |
+|         6 | cse        |     1.6 |     101 |
+|         7 | ece        |     1.6 |     103 |
+|         8 | cai        |     1.8 |     102 |
++-----------+------------+---------+---------+
+8 rows in set (0.00 sec)
+
+mysql> select*from courses
+    -> where credits>1.4;
++-----------+------------+---------+---------+
+| course_id | coursename | credits | dept_id |
++-----------+------------+---------+---------+
+|         1 | cai        |     1.5 |     102 |
+|         4 | it         |       3 |     105 |
+|         5 | cse        |     1.6 |     101 |
+|         6 | cse        |     1.6 |     101 |
+|         7 | ece        |     1.6 |     103 |
+|         8 | cai        |     1.8 |     102 |
++-----------+------------+---------+---------+
+6 rows in set (0.00 sec)
+
+mysql> select*from courses
+    -> where credits=1&&1.5;
++-----------+------------+---------+---------+
+| course_id | coursename | credits | dept_id |
++-----------+------------+---------+---------+
+|         2 | cse        |       1 |     101 |
+|         3 | csd        |       1 |     105 |
++-----------+------------+---------+---------+
+2 rows in set, 1 warning (0.00 sec)
+
+mysql> select*from courses
+    -> where credits=3;
++-----------+------------+---------+---------+
+| course_id | coursename | credits | dept_id |
++-----------+------------+---------+---------+
+|         4 | it         |       3 |     105 |
++-----------+------------+---------+---------+
+1 row in set (0.00 sec)
+mysql> select*from courses
+    -> where dept_id=102 || 103;
++-----------+------------+---------+---------+
+| course_id | coursename | credits | dept_id |
++-----------+------------+---------+---------+
+|         1 | cai        |     1.5 |     102 |
+|         2 | cse        |       1 |     101 |
+|         3 | csd        |       1 |     105 |
+|         4 | it         |       3 |     105 |
+|         5 | cse        |     1.6 |     101 |
+|         6 | cse        |     1.6 |     101 |
+|         7 | ece        |     1.6 |     103 |
+|         8 | cai        |     1.8 |     102 |
++-----------+------------+---------+---------+
+8 rows in set, 1 warning (0.00 sec)
+
+mysql> select*from students
+    -> where age=20 and dept_id!=102;
++------------+--------------+--------------+------+---------+------------+-------+--------------------+
+| student_id | student_name | email        | age  | dept_id | phone      | grade | fee                |
++------------+--------------+--------------+------+---------+------------+-------+--------------------+
+|          3 | ccc          | c@gamail.com |   20 |     105 | 3986565656 | B     | 13200.000000000002 |
++------------+--------------+--------------+------+---------+------------+-------+--------------------+
+1 row in set (0.00 sec)
+
+mysql> select max(fee)
+    -> from students;
++----------+
+| max(fee) |
++----------+
+|    16500 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> select count(student_id)
+    -> from students;
++-------------------+
+| count(student_id) |
++-------------------+
+|                 4 |
++-------------------+
+1 row in set (0.00 sec)
+
+mysql>
+ERROR 1054 (42S22): Unknown column 'student_names' in 'order clause'
+mysql> select student_name
+    -> from students
+    -> order by student_name;
++--------------+
+| student_name |
++--------------+
+| aaa          |
+| bbb          |
+| ccc          |
+| ddd          |
+| eee          |
+| fff          |
+| ggg          |
+| hhh          |
+| iiim         |
+| kkk          |
++--------------+
+10 rows in set (0.00 sec)
+
+mysql> select student_name
+    -> from students
+    -> order by student_name[desc];
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '[desc]' at line 3
+mysql> select student_name
+    -> from students
+    -> order by student_name desc;
++--------------+
+| student_name |
++--------------+
+| kkk          |
+| iiim         |
+| hhh          |
+| ggg          |
+| fff          |
+| eee          |
+| ddd          |
+| ccc          |
+| bbb          |
+| aaa          |
++--------------+
+10 rows in set (0.00 sec)
+
+mysql> select student_name
+    -> from students
+    -> order by age desc;
++--------------+
+| student_name |
++--------------+
+| kkk          |
+| bbb          |
+| ccc          |
+| aaa          |
+| ddd          |
+| ggg          |
+| iiim         |
+| eee          |
+| fff          |
+| hhh          |
++--------------+
+10 rows in set (0.00 sec)
+
+mysql> select student_name,age
+    -> from students
+    -> order by age desc;
++--------------+------+
+| student_name | age  |
++--------------+------+
+| kkk          |   21 |
+| bbb          |   20 |
+| ccc          |   20 |
+| aaa          |   19 |
+| ddd          |   19 |
+| ggg          |   19 |
+| iiim         |   19 |
+| eee          |   18 |
+| fff          |   18 |
+| hhh          |   18 |
++--------------+------+
+10 rows in set (0.00 sec)
+
+mysql> select student_name
+    -> from students
+    -> order by dept_id desc,age asc;
++--------------+
+| student_name |
++--------------+
+| ccc          |
+| eee          |
+| hhh          |
+| ggg          |
+| bbb          |
+| fff          |
+| aaa          |
+| ddd          |
+| iiim         |
+| kkk          |
++--------------+
+10 rows in set (0.00 sec)
+
+mysql> select student_name,age,dept_id
+    -> from students
+    -> order by dept_id desc,age asc;
++--------------+------+---------+
+| student_name | age  | dept_id |
++--------------+------+---------+
+| ccc          |   20 |     105 |
+| eee          |   18 |     103 |
+| hhh          |   18 |     103 |
+| ggg          |   19 |     103 |
+| bbb          |   20 |     102 |
+| fff          |   18 |     101 |
+| aaa          |   19 |     101 |
+| ddd          |   19 |     101 |
+| iiim         |   19 |     101 |
+| kkk          |   21 |     101 |
++--------------+------+---------+
+10 rows in set (0.00 sec)
+
+mysql> select student_name
+    -> from students
+    -> where fee > 20000
+    -> order by student_name desc,age asc;
++--------------+
+| student_name |
++--------------+
+| kkk          |
+| iiim         |
++--------------+
+2 rows in set (0.00 sec)
+
+mysql> select student_name,age,fee
+    -> where fee > 20000
+    -> order by student_name desc,age asc;
+ERROR 1054 (42S22): Unknown column 'student_name' in 'field list'
+mysql> select student_name,age,fee
+    -> from students
+    -> where fee > 20000
+    -> order by student_name desc,age asc;
++--------------+------+-------+
+| student_name | age  | fee   |
++--------------+------+-------+
+| kkk          |   21 | 70000 |
+| iiim         |   19 | 90000 |
++--------------+------+-------+
+2 rows in set (0.00 sec)
+
+
+
+
+
+
+mysql> select distinct student_name,dept_id
+    -> from students;
++--------------+---------+
+| student_name | dept_id |
++--------------+---------+
+| aaa          |     101 |
+| bbb          |     102 |
+| ccc          |     105 |
+| ddd          |     101 |
+| eee          |     103 |
+| fff          |     101 |
+| ggg          |     103 |
+| hhh          |     103 |
+| iiim         |     101 |
+| kkk          |     101 |
++--------------+---------+
+10 rows in set (0.04 sec)
+
+mysql> select distinct dept_id
+    -> from students;
++---------+
+| dept_id |
++---------+
+|     101 |
+|     102 |
+|     103 |
+|     105 |
++---------+
+4 rows in set (0.04 sec)
+
+mysql> select distinct dept_id,grade
+    -> from students;
++---------+-------+
+| dept_id | grade |
++---------+-------+
+|     101 | A     |
+|     102 | B     |
+|     105 | B     |
+|     101 | B     |
+|     103 | c     |
+|     103 | B     |
+|     101 | c     |
++---------+-------+
+7 rows in set (0.00 sec)
+
+mysql> select distinct student_names
+    -> from students
+    -> where grade in('A','B');
+ERROR 1054 (42S22): Unknown column 'student_names' in 'field list'
+mysql> select distinct student_name
+    -> from students
+    -> where grade in('A','B');
++--------------+
+| student_name |
++--------------+
+| aaa          |
+| bbb          |
+| ccc          |
+| ddd          |
+| fff          |
+| ggg          |
+| kkk          |
++--------------+
+7 rows in set (0.00 sec)
+
+mysql> select distinct student_names
+    -> from students
+    -> where grade='A' or grade='B';
+ERROR 1054 (42S22): Unknown column 'student_names' in 'field list'
+mysql> select distinct student_name
+    -> from students
+    -> where grade='A' or grade='B';
++--------------+
+| student_name |
++--------------+
+| aaa          |
+| bbb          |
+| ccc          |
+| ddd          |
+| fff          |
+| ggg          |
+| kkk          |
++--------------+
+7 rows in set (0.00 sec)
+
+mysql>  select student_name
+    -> from students
+    -> limit 3;
++--------------+
+| student_name |
++--------------+
+| aaa          |
+| bbb          |
+| ccc          |
++--------------+
+3 rows in set (0.00 sec)
+
+mysql> select distinct dept_id
+    -> from students
+    -> limit 2;
++---------+
+| dept_id |
++---------+
+|     101 |
+|     102 |
++---------+
+2 rows in set (0.00 sec)
+
+mysql> select  dept_id
+    -> from students
+    -> limit 2;
++---------+
+| dept_id |
++---------+
+|     101 |
+|     101 |
++---------+
+2 rows in set (0.00 sec)
+
+mysql>  select student_name
+    -> from students
+    -> limit 3 offset 4;
++--------------+
+| student_name |
++--------------+
+| eee          |
+| fff          |
+| ggg          |
++--------------+
+3 rows in set (0.00 sec)
+
+mysql>  select fee
+    -> from students
+    -> order by fee desc
+    -> limit 4;
++-------+
+| fee   |
++-------+
+| 90000 |
+| 70000 |
+| 20000 |
+| 18000 |
++-------+
+4 rows in set (0.00 sec)
+
+mysql>  select student_name,fee
+    -> from students
+    -> order by fee desc
+    -> limit 4;
++--------------+-------+
+| student_name | fee   |
++--------------+-------+
+| iiim         | 90000 |
+| kkk          | 70000 |
+| hhh          | 20000 |
+| eee          | 18000 |
++--------------+-------+
+4 rows in set (0.00 sec)
+
+
+
+
+
+
+
+
+order by and group by and having clauses practice
+
+
+
+
+      
+mysql> select*from students;
++------------+--------------+--------------+------+---------+------------+-------+--------------------+--------+------------+---------+
+| student_id | student_name | email        | age  | dept_id | phone      | grade | fee                | gender | dob        | village |
++------------+--------------+--------------+------+---------+------------+-------+--------------------+--------+------------+---------+
+|          1 | aaa          | a@gamail.com |   19 |     101 | 34565656   | A     |              16500 | M      | 2002-12-04 | sap     |
+|          2 | bbb          | b@gamail.com |   20 |     102 | 356565656  | B     | 12100.000000000002 | F      | 2003-10-08 | gnt     |
+|          3 | ccc          | c@gamail.com |   20 |     105 | 3986565656 | B     | 13200.000000000002 | F      | 2002-04-06 | sap     |
+|          4 | ddd          | d@gamail.com |   19 |     101 | 9886565656 | B     | 14300.000000000002 | M      | 2004-04-07 | viz     |
+|          5 | eee          | e@gmail.com  |   18 |     103 | 1234567890 | c     |              18000 | M      | 2001-09-12 | sap     |
+|          6 | fff          | f@gmail.com  |   18 |     101 | 1784567890 | A     |              17000 | F      | 2002-09-12 | gnt     |
+|          7 | ggg          | g@gmail.com  |   19 |     103 | 1784534590 | B     |              15000 | M      | 2002-06-18 | NULL    |
+|          8 | hhh          | h@gmail.com  |   18 |     103 | 1784535670 | c     |              20000 | M      | 2002-06-19 | NULL    |
+|          9 | iiim         | i@gmail.com  |   19 |     101 | 7032704104 | c     |              90000 | F      | 2002-06-19 | NULL    |
+|         10 | kkk          | j@gmail.com  |   21 |     101 | 1784504321 | A     |              70000 | F      | 2001-06-19 | NULL    |
++------------+--------------+--------------+------+---------+------------+-------+--------------------+--------+------------+---------+
+10 rows in set (0.00 sec)
+
+mysql> select count(*) dept_id
+    -> select count(*) dept_id^C
+mysql> select count(*) student_name
+    -> from students;
++--------------+
+| student_name |
++--------------+
+|           10 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> select count(*) student_name
+    -> from students
+    -> group by dept_id;
++--------------+
+| student_name |
++--------------+
+|            5 |
+|            1 |
+|            3 |
+|            1 |
++--------------+
+4 rows in set (0.00 sec)
+
+mysql> select count(*) student_name,dept_id
+    -> from students
+    -> group by dept_id;
++--------------+---------+
+| student_name | dept_id |
++--------------+---------+
+|            5 |     101 |
+|            1 |     102 |
+|            3 |     103 |
+|            1 |     105 |
++--------------+---------+
+4 rows in set (0.00 sec)
+
+mysql> select avg(fee) as averagefeeofeachgrade
+    -> from students
+    -> group by grade;
++-----------------------+
+| averagefeeofeachgrade |
++-----------------------+
+|                 34500 |
+|    13650.000000000002 |
+|    42666.666666666664 |
++-----------------------+
+3 rows in set (0.00 sec)
+
+mysql> select grade,avg(fee) as averagefeeofeachgrade
+    -> from students
+    -> group by grade;
++-------+-----------------------+
+| grade | averagefeeofeachgrade |
++-------+-----------------------+
+| A     |                 34500 |
+| B     |    13650.000000000002 |
+| c     |    42666.666666666664 |
++-------+-----------------------+
+3 rows in set (0.00 sec)
+
+mysql> select * from students;
++------------+--------------+--------------+------+---------+------------+-------+--------------------+--------+------------+---------+
+| student_id | student_name | email        | age  | dept_id | phone      | grade | fee                | gender | dob        | village |
++------------+--------------+--------------+------+---------+------------+-------+--------------------+--------+------------+---------+
+|          1 | aaa          | a@gamail.com |   19 |     101 | 34565656   | A     |              16500 | M      | 2002-12-04 | sap     |
+|          2 | bbb          | b@gamail.com |   20 |     102 | 356565656  | B     | 12100.000000000002 | F      | 2003-10-08 | gnt     |
+|          3 | ccc          | c@gamail.com |   20 |     105 | 3986565656 | B     | 13200.000000000002 | F      | 2002-04-06 | sap     |
+|          4 | ddd          | d@gamail.com |   19 |     101 | 9886565656 | B     | 14300.000000000002 | M      | 2004-04-07 | viz     |
+|          5 | eee          | e@gmail.com  |   18 |     103 | 1234567890 | c     |              18000 | M      | 2001-09-12 | sap     |
+|          6 | fff          | f@gmail.com  |   18 |     101 | 1784567890 | A     |              17000 | F      | 2002-09-12 | gnt     |
+|          7 | ggg          | g@gmail.com  |   19 |     103 | 1784534590 | B     |              15000 | M      | 2002-06-18 | NULL    |
+|          8 | hhh          | h@gmail.com  |   18 |     103 | 1784535670 | c     |              20000 | M      | 2002-06-19 | NULL    |
+|          9 | iiim         | i@gmail.com  |   19 |     101 | 7032704104 | c     |              90000 | F      | 2002-06-19 | NULL    |
+|         10 | kkk          | j@gmail.com  |   21 |     101 | 1784504321 | A     |              70000 | F      | 2001-06-19 | NULL    |
++------------+--------------+--------------+------+---------+------------+-------+--------------------+--------+------------+---------+
+10 rows in set (0.00 sec)
+
+mysql> select village,student_name count(*) as noofstudents
+    -> from students
+    -> group by village;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'count(*) as noofstudents
+from students
+group by village' at line 1
+mysql> select village, count(*) student_name as noofstudents
+    -> from students
+    -> group by village;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'as noofstudents
+from students
+group by village' at line 1
+mysql> select count(*)student_name  as noofstudents,village
+    -> from students
+    -> group by village;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'as noofstudents,village
+from students
+group by village' at line 1
+mysql> select village, count(*) student_name
+    -> from students
+    -> group by village;
++---------+--------------+
+| village | student_name |
++---------+--------------+
+| sap     |            3 |
+| gnt     |            2 |
+| viz     |            1 |
+| NULL    |            4 |
++---------+--------------+
+4 rows in set (0.00 sec)
+
+mysql> select village, count(*)student_name as number
+    -> from students
+    -> group by village;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'as number
+from students
+group by village' at line 1
+mysql> select village
+    -> count(*) student_name as number
+    -> from students
+    -> group by village;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'count(*) student_name as number
+from students
+group by village' at line 2
+mysql> select village
+    -> count(student_name) as number
+    -> from students
+    -> group by village;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'count(student_name) as number
+from students
+group by village' at line 2
+mysql> select village,
+    -> count(student_name) as number
+    -> from students
+    -> group by village;
++---------+--------+
+| village | number |
++---------+--------+
+| sap     |      3 |
+| gnt     |      2 |
+| viz     |      1 |
+| NULL    |      4 |
++---------+--------+
+4 rows in set (0.00 sec)
+
+mysql> select * from students
+    -> order by fee desc;
++------------+--------------+--------------+------+---------+------------+-------+--------------------+--------+------------+---------+
+| student_id | student_name | email        | age  | dept_id | phone      | grade | fee                | gender | dob        | village |
++------------+--------------+--------------+------+---------+------------+-------+--------------------+--------+------------+---------+
+|          9 | iiim         | i@gmail.com  |   19 |     101 | 7032704104 | c     |              90000 | F      | 2002-06-19 | NULL    |
+|         10 | kkk          | j@gmail.com  |   21 |     101 | 1784504321 | A     |              70000 | F      | 2001-06-19 | NULL    |
+|          8 | hhh          | h@gmail.com  |   18 |     103 | 1784535670 | c     |              20000 | M      | 2002-06-19 | NULL    |
+|          5 | eee          | e@gmail.com  |   18 |     103 | 1234567890 | c     |              18000 | M      | 2001-09-12 | sap     |
+|          6 | fff          | f@gmail.com  |   18 |     101 | 1784567890 | A     |              17000 | F      | 2002-09-12 | gnt     |
+|          1 | aaa          | a@gamail.com |   19 |     101 | 34565656   | A     |              16500 | M      | 2002-12-04 | sap     |
+|          7 | ggg          | g@gmail.com  |   19 |     103 | 1784534590 | B     |              15000 | M      | 2002-06-18 | NULL    |
+|          4 | ddd          | d@gamail.com |   19 |     101 | 9886565656 | B     | 14300.000000000002 | M      | 2004-04-07 | viz     |
+|          3 | ccc          | c@gamail.com |   20 |     105 | 3986565656 | B     | 13200.000000000002 | F      | 2002-04-06 | sap     |
+|          2 | bbb          | b@gamail.com |   20 |     102 | 356565656  | B     | 12100.000000000002 | F      | 2003-10-08 | gnt     |
++------------+--------------+--------------+------+---------+------------+-------+--------------------+--------+------------+---------+
+10 rows in set (0.00 sec)
+
+mysql> select * from students
+    -> order by age,student_name;
++------------+--------------+--------------+------+---------+------------+-------+--------------------+--------+------------+---------+
+| student_id | student_name | email        | age  | dept_id | phone      | grade | fee                | gender | dob        | village |
++------------+--------------+--------------+------+---------+------------+-------+--------------------+--------+------------+---------+
+|          5 | eee          | e@gmail.com  |   18 |     103 | 1234567890 | c     |              18000 | M      | 2001-09-12 | sap     |
+|          6 | fff          | f@gmail.com  |   18 |     101 | 1784567890 | A     |              17000 | F      | 2002-09-12 | gnt     |
+|          8 | hhh          | h@gmail.com  |   18 |     103 | 1784535670 | c     |              20000 | M      | 2002-06-19 | NULL    |
+|          1 | aaa          | a@gamail.com |   19 |     101 | 34565656   | A     |              16500 | M      | 2002-12-04 | sap     |
+|          4 | ddd          | d@gamail.com |   19 |     101 | 9886565656 | B     | 14300.000000000002 | M      | 2004-04-07 | viz     |
+|          7 | ggg          | g@gmail.com  |   19 |     103 | 1784534590 | B     |              15000 | M      | 2002-06-18 | NULL    |
+|          9 | iiim         | i@gmail.com  |   19 |     101 | 7032704104 | c     |              90000 | F      | 2002-06-19 | NULL    |
+|          2 | bbb          | b@gamail.com |   20 |     102 | 356565656  | B     | 12100.000000000002 | F      | 2003-10-08 | gnt     |
+|          3 | ccc          | c@gamail.com |   20 |     105 | 3986565656 | B     | 13200.000000000002 | F      | 2002-04-06 | sap     |
+|         10 | kkk          | j@gmail.com  |   21 |     101 | 1784504321 | A     |              70000 | F      | 2001-06-19 | NULL    |
++------------+--------------+--------------+------+---------+------------+-------+--------------------+--------+------------+---------+
+10 rows in set (0.00 sec)
+
+mysql> select student_name,dept_id
+    -> from students
+    -> order by avg(fee) desc;
+ERROR 3029 (HY000): Expression #1 of ORDER BY contains aggregate function and applies to the result of a non-aggregated query
+mysql> select student_name,dept_id,avg(fee) as avgfee
+    -> from students
+    -> order by avgfee desc;
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'universitydb.students.student_name'; this is incompatible with sql_mode=only_full_group_by
+mysql> select student_name,dept_id,avg(fee) as avgfee
+    -> from students
+    -> group by dept_id
+    -> order by avgfee desc;
+ERROR 1055 (42000): Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'universitydb.students.student_name' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+mysql> select student_name,dept_id,avg(fee) as avgfee
+    -> from students
+    -> group by avgfee
+    -> order by avgfee desc;
+ERROR 1056 (42000): Can't group on 'avgfee'
+mysql> select dept_id,avg(fee) as avgfee
+    -> from students
+    -> group by dept_id
+    -> order by avgfee desc;
++---------+--------------------+
+| dept_id | avgfee             |
++---------+--------------------+
+|     101 |              41560 |
+|     103 | 17666.666666666668 |
+|     105 | 13200.000000000002 |
+|     102 | 12100.000000000002 |
++---------+--------------------+
+4 rows in set (0.00 sec)
+
+mysql> select dep_id,count(student_name) as count
+    -> from students
+    -> group by dept_id
+    -> having count=2;
+ERROR 1054 (42S22): Unknown column 'dep_id' in 'field list'
+mysql> select dept_id,count(student_name) as count
+    -> from students
+    -> group by dept_id
+    -> having count=2;
+Empty set (0.00 sec)
+
+mysql> select dep_id,count(student_name) as count
+    -> from students
+    -> group by dept_id
+    -> ^C
+mysql> select dep_id,count(student_name) as count
+    -> from students
+    -> group by dept_id;
+ERROR 1054 (42S22): Unknown column 'dep_id' in 'field list'
+mysql> select dept_id,count(student_name) as count
+    -> from students
+    -> group by dept_id;
++---------+-------+
+| dept_id | count |
++---------+-------+
+|     101 |     5 |
+|     102 |     1 |
+|     103 |     3 |
+|     105 |     1 |
++---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> select dept_id,count(student_name) as count
+    -> from students
+    -> group by dept_id
+    -> having count>2;
++---------+-------+
+| dept_id | count |
++---------+-------+
+|     101 |     5 |
+|     103 |     3 |
++---------+-------+
+2 rows in set (0.00 sec)
+
+mysql> select grade,avg(fee) as avgfee
+    -> from students
+    -> group by grade
+    -> having avgfee >20000;
++-------+--------------------+
+| grade | avgfee             |
++-------+--------------------+
+| A     |              34500 |
+| c     | 42666.666666666664 |
++-------+--------------------+
+2 rows in set (0.00 sec)
+
+mysql> select village,count(student_name) as count
+    -> from students
+    -> group by count
+    -> having count => 2 ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '=> 2' at line 4
+mysql> select village,count(student_name) as count
+    -> from students
+    -> group by count
+    -> having count >= 2 ;
+ERROR 1056 (42000): Can't group on 'count'
+mysql> select village,count(student_name) as count
+    -> from students
+    -> group by village
+    -> having count >= 2 ;
++---------+-------+
+| village | count |
++---------+-------+
+| sap     |     3 |
+| gnt     |     2 |
+| NULL    |     4 |
++---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> select dept_id,count(student_name) as count
+    -> from students
+    -> group by dept_id
+    -> having max(count);
+ERROR 1111 (HY000): Invalid use of group function
+mysql> select dept_id,count(student_name) as count
+    -> from students
+    -> group by dept_id;
++---------+-------+
+| dept_id | count |
++---------+-------+
+|     101 |     5 |
+|     102 |     1 |
+|     103 |     3 |
+|     105 |     1 |
++---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> select dept_id,count(student_name) as count
+    -> from students
+    -> group by dept_id
+    -> order by count desc
+    -> limit 1;
++---------+-------+
+| dept_id | count |
++---------+-------+
+|     101 |     5 |
++---------+-------+
+1 row in set (0.00 sec)
+
+mysql> select dept_id,max(fee) as count
+    -> from students
+    -> group by dept_id;
++---------+--------------------+
+| dept_id | count              |
++---------+--------------------+
+|     101 |              90000 |
+|     102 | 12100.000000000002 |
+|     103 |              20000 |
+|     105 | 13200.000000000002 |
++---------+--------------------+
+4 rows in set (0.00 sec)
+
+mysql> select dept_id,count(gender)
+    -> from students
+    -> where gender='M' or gender='F'
+    -> group by dept_id;
++---------+---------------+
+| dept_id | count(gender) |
++---------+---------------+
+|     101 |             5 |
+|     102 |             1 |
+|     103 |             3 |
+|     105 |             1 |
++---------+---------------+
+4 rows in set (0.00 sec)
+
+mysql> select dept_id,count(gender)
+    -> from students
+    -> where gender='M'
+    -> group by dept_id;
++---------+---------------+
+| dept_id | count(gender) |
++---------+---------------+
+|     101 |             2 |
+|     103 |             3 |
++---------+---------------+
+2 rows in set (0.00 sec)
+
+mysql> select dept_id,gender,count(*) as total
+    -> from students
+    -> group by dept_id,gender;
++---------+--------+-------+
+| dept_id | gender | total |
++---------+--------+-------+
+|     101 | M      |     2 |
+|     102 | F      |     1 |
+|     105 | F      |     1 |
+|     103 | M      |     3 |
+|     101 | F      |     3 |
++---------+--------+-------+
+5 rows in set (0.00 sec)
+
+mysql> select dept_id,gender,count(gender) as total
+    -> from students
+    -> group by dept_id,gender;
++---------+--------+-------+
+| dept_id | gender | total |
++---------+--------+-------+
+|     101 | M      |     2 |
+|     102 | F      |     1 |
+|     105 | F      |     1 |
+|     103 | M      |     3 |
+|     101 | F      |     3 |
++---------+--------+-------+
+5 rows in set (0.00 sec)
+
+mysql> select dept_id,gender,count(*) as total
+    -> from students
+    -> group by dept_id,gender
+    -> order by dept_id ,gender;
++---------+--------+-------+
+| dept_id | gender | total |
++---------+--------+-------+
+|     101 | F      |     3 |
+|     101 | M      |     2 |
+|     102 | F      |     1 |
+|     103 | M      |     3 |
+|     105 | F      |     1 |
++---------+--------+-------+
+5 rows in set (0.00 sec)
+
+mysql> select grade,avg(fee) as fee
+    -> from student
+    -> group by grade
+    -> order by fee;
+ERROR 1146 (42S02): Table 'universitydb.student' doesn't exist
+mysql> select grade,avg(fee) as fee
+    -> from students
+    -> group by grade
+    -> order by fee;
++-------+--------------------+
+| grade | fee                |
++-------+--------------------+
+| B     | 13650.000000000002 |
+| A     |              34500 |
+| c     | 42666.666666666664 |
++-------+--------------------+
+3 rows in set (0.00 sec)
+
+mysql> select grade,avg(fee) as fee
+    -> from students
+    -> group by grade
+    -> order by fee
+    -> having limit 1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'having limit 1' at line 5
+mysql> select grade,avg(fee) as fee
+    -> from students
+    -> group by grade
+    -> order by fee
+    -> having fee=1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'having fee=1' at line 5
+mysql> select grade,avg(fee) as fee
+    -> from students
+    -> group by grade
+    -> having fee =(
+    -> select min(fee)
+    ->     from(
+    -> select avg(fee) as fee
+    -> from students
+    -> group by grade
+    -> ) as temp
+    -> );
++-------+--------------------+
+| grade | fee                |
++-------+--------------------+
+| B     | 13650.000000000002 |
++-------+--------------------+
+1 row in set (0.04 sec)
+
+mysql> select village,avg(fee)
+    -> from students
+    -> group by village
+    -> having avg(fee) >=30000;
++---------+----------+
+| village | avg(fee) |
++---------+----------+
+| NULL    |    48750 |
++---------+----------+
+1 row in set (0.00 sec)
+
+mysql> select village,sum(fee) as total
+    -> from students
+    -> group by village
+    -> having total >=30000;
++---------+--------+
+| village | total  |
++---------+--------+
+| sap     |  47700 |
+| NULL    | 195000 |
++---------+--------+
+2 rows in set (0.00 sec)
+
+mysql> select village,sum(fee) as total
+    -> from students
+    -> where village!=null
+    -> group by village
+    -> having total >=30000;
+Empty set (0.00 sec)
+
+mysql> select village,sum(fee) as total
+    -> from students
+    -> where village!null
+    -> group by village
+    -> having total >=30000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '!null
+group by village
+having total >=30000' at line 3
+mysql> select village,sum(fee) as total
+    -> from students
+    -> where village is not null
+    -> group by village
+    -> having total >=30000;
++---------+-------+
+| village | total |
++---------+-------+
+| sap     | 47700 |
++---------+-------+
+1 row in set (0.00 sec)
+
+mysql> select  dept_id,avg(age)
+    -> from students
+    -> group by dept_id
+    -> order by avg(age) desc;
++---------+----------+
+| dept_id | avg(age) |
++---------+----------+
+|     102 |  20.0000 |
+|     105 |  20.0000 |
+|     101 |  19.2000 |
+|     103 |  18.3333 |
++---------+----------+
+4 rows in set (0.00 sec)
+
+mysql> select dept_id,count(student_name) as total
+    -> from students
+    -> where grade='A'
+    -> group by dept_id
+    -> having total >1;
++---------+-------+
+| dept_id | total |
++---------+-------+
+|     101 |     3 |
++---------+-------+
+1 row in set (0.00 sec)
+
+mysql> select grade,max(fee)
+    -> from students
+    -> group by grade
+    -> order by max(fee) desc;
++-------+----------+
+| grade | max(fee) |
++-------+----------+
+| c     |    90000 |
+| A     |    70000 |
+| B     |    15000 |
++-------+----------+
+3 rows in set (0.04 sec)
+
+mysql> select grade,sum(fee)
+    -> from students
+    -> group by grade
+    -> order by sum(fee) desc;
++-------+-------------------+
+| grade | sum(fee)          |
++-------+-------------------+
+| c     |            128000 |
+| A     |            103500 |
+| B     | 54600.00000000001 |
++-------+-------------------+
+3 rows in set (0.00 sec)
+
+mysql> select grade,sum(fee)
+    -> from students
+    -> group by grade
+    -> order by sum(fee) desc
+    -> limit 2;
++-------+----------+
+| grade | sum(fee) |
++-------+----------+
+| c     |   128000 |
+| A     |   103500 |
++-------+----------+
+2 rows in set (0.00 sec)
+
+mysql> select dept_id,count(student_name) as total
+    -> from students
+    -> group by dept_id
+    -> order by total desc;
++---------+-------+
+| dept_id | total |
++---------+-------+
+|     101 |     5 |
+|     103 |     3 |
+|     102 |     1 |
+|     105 |     1 |
++---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> select village,count(student_name) as count
+    -> from students
+    -> group by village
+    -> having count >=2;
++---------+-------+
+| village | count |
++---------+-------+
+| sap     |     3 |
+| gnt     |     2 |
+| NULL    |     4 |
++---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> select village,count(student_name) as count
+    -> from students
+    -> where village is not null
+    -> group by village
+    -> having count >=2;
++---------+-------+
+| village | count |
++---------+-------+
+| sap     |     3 |
+| gnt     |     2 |
++---------+-------+
+2 rows in set (0.00 sec)
+
+mysql> select dept_id,grade,count(grade) as total
+    -> from students
+    -> group by dept_id,grade
+    -> order by dept_id,grade;
++---------+-------+-------+
+| dept_id | grade | total |
++---------+-------+-------+
+|     101 | A     |     3 |
+|     101 | B     |     1 |
+|     101 | c     |     1 |
+|     102 | B     |     1 |
+|     103 | B     |     1 |
+|     103 | c     |     2 |
+|     105 | B     |     1 |
++---------+-------+-------+
+7 rows in set (0.00 sec)
+
+mysql> select grade,dept_id,count(student_name)
+    -> from students
+    -> group by dept_id;
+ERROR 1055 (42000): Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'universitydb.students.grade' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+mysql> select grade,count(student_name)
+    -> from students
+    -> where dept_id=101
+    -> ^C
+mysql> select grade,count(student_name)
+    -> from students
+    -> where dept_id=101;
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'universitydb.students.grade'; this is incompatible with sql_mode=only_full_group_by
+mysql> select grade,dept_id,count(student_name)
+    -> from students
+    -> where dept_id=101;
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'universitydb.students.grade'; this is incompatible with sql_mode=only_full_group_by
+mysql> select grade,count(student_name)
+    -> from students
+    -> where dept_id=101
+    -> group by grade;
++-------+---------------------+
+| grade | count(student_name) |
++-------+---------------------+
+| A     |                   3 |
+| B     |                   1 |
+| c     |                   1 |
++-------+---------------------+
+3 rows in set (0.00 sec)
+
+mysql>

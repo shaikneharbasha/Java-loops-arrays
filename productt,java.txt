@@ -1,0 +1,20 @@
+ class Main
+{
+	public static void main(String args[])
+	{
+           product p1 =new product();
+           p1.item="rice";
+           p1.quantity=10;
+           p1.price=23;
+            int total=p1.carTotal();
+           }
+ }
+class product{
+      String item;
+      int quantity;
+      int   price;
+       double total;
+       double carTotal{
+                        return quantity*price; 
+                      } 
+ }
